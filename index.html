@@ -2743,8 +2743,18 @@ async function flushGasQueue() {
 
 async function enviarAGoogleSheets(reg) {
   const statusEl = document.getElementById('gas-status');
+
+  // Determinar a qué hoja debe ir este registro
+  const cat = (reg.categoria || '').toLowerCase();
+  let tipoHoja = 'Registros';
+  if (cat === 'personal')     tipoHoja = 'GastosPersonales';
+  if (cat === 'beneficencia') tipoHoja = 'Beneficencia';
+  if (cat === 'diezmo')       tipoHoja = 'Diezmo';
+  if (cat === 'ofrenda')      tipoHoja = 'Ofrendas';
+
   const params = new URLSearchParams();
   params.append('action',      'registro');
+  params.append('tipoHoja',    tipoHoja);
   params.append('num',         String(reg.id));
   params.append('fecha',       reg.fecha        || '');
   params.append('descripcion', reg.desc         || '');
